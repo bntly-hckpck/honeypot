@@ -12,7 +12,7 @@ A lightweight TCP honeypot written in Python for learning network security, conn
 - [x] Client inactivity timeout
 - [x] Client socket error handling
 - [x] TCP test client (interactive send/receive)
-- [x] Basic connection analysis (disconnections, timeouts, errors)
+- [x] Basic connection analysis (disconnections, timeouts, errors, connections per IP)
 - [ ] Maximum connection duration
 - [ ] TCP reset simulation
 - [ ] Advanced connection analysis
