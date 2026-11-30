@@ -17,6 +17,18 @@ def log_analyzer():
                 received_bytes = int(received_bytes_second_split[0])
                 total_received_bytes += received_bytes
                 counter += 1
+
+            connection_entries = read_data.split("[INFO] [CONN] connection established")
+            connections_by_ip = {}
+            for connection_entry in connection_entries[1:]:
+                ip_first_split = connection_entry.split("ip: ")
+                ip_second_split = ip_first_split[1].split(" | ")
+                client_ip = ip_second_split[0]
+                if client_ip in connections_by_ip:
+                    connections_by_ip[client_ip] += 1
+                else:
+                    connections_by_ip[client_ip] = 1
+            print(connections_by_ip)
         
         print("[INFO] [ANALYZER] total connections: " + str(total_connections))
         print("[INFO] [ANALYZER] normal disconnections: " + str(normal_disconnections))
