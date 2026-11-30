@@ -10,13 +10,11 @@ def log_analyzer():
             socket_errors = read_data.count("[ERROR] [SOCKET]")
 
             received_bytes_first_split = read_data.split("total bytes received:")
-            counter = 1
             total_received_bytes = 0
-            while counter <= (len(received_bytes_first_split) - 1):
-                received_bytes_second_split = received_bytes_first_split[counter].split(" | ")
+            for received_bytes_entry in received_bytes_first_split[1:]:
+                received_bytes_second_split = received_bytes_entry.split(" | ")
                 received_bytes = int(received_bytes_second_split[0])
                 total_received_bytes += received_bytes
-                counter += 1
 
             connection_entries = read_data.split("[INFO] [CONN] connection established")
             connections_by_ip = {}
